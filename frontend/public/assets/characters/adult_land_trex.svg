@@ -1,0 +1,37 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200">
+  <defs>
+    <linearGradient id="fern" x2=".24" y2="1"><stop stop-color="#c2d889"/><stop offset=".44" stop-color="#85b67b"/><stop offset=".78" stop-color="#659760"/><stop offset="1" stop-color="#527b55"/></linearGradient>
+    <linearGradient id="reed" x2=".75" y2="1"><stop stop-color="#f1e9b5"/><stop offset="1" stop-color="#b6bd84"/></linearGradient>
+    <linearGradient id="horn" x2=".9" y2=".45"><stop stop-color="#fff3cd"/><stop offset=".6" stop-color="#e3cca1"/><stop offset="1" stop-color="#b79979"/></linearGradient>
+    <path id="profile" d="M12 61 Q15 51 26 51 L43 50 Q53 49 60 42 Q71 38 81 43 C92 48 94 61 110 65 C126 68 136 65 150 68 C168 71 176 81 190 82 C207 84 221 73 233 59 C228 79 211 94 191 100 Q173 105 159 113 C149 121 141 134 121 135 C101 137 88 126 83 113 Q78 100 68 91 Q60 98 52 99 Q37 100 23 94 Q18 92 18 88 Q29 90 40 87 Q53 85 60 75 Q49 76 39 75 L20 76 Q12 77 11 71 Q10 66 12 61Z"/>
+    <clipPath id="skin"><use href="#profile"/></clipPath>
+  </defs>
+  <ellipse cx="130" cy="184" rx="58" ry="4" fill="#686e52" opacity=".16"/>
+  <g stroke="#405b49" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#628774" d="M139 96 C155 90 168 101 165 115 Q163 125 152 132 L173 144 Q178 147 174 153 L164 166 Q161 169 154 169 L143 169 Q141 166 147 163 L155 161 L160 152 L139 145 Q127 143 127 135 Q127 125 132 118Z"/>
+    <path fill="#618a72" d="M91 98 Q101 107 93 116 L84 123 L80 130 Q77 131 78 124 L75 127 Q72 127 75 121 L82 115Z"/>
+    <path fill="#ccb991" d="M49 52 Q46 44 47 29 Q52 37 61 42 L63 50Z"/>
+    <use href="#profile" fill="url(#fern)"/>
+    <g clip-path="url(#skin)" stroke="none">
+      <path fill="url(#reed)" d="M14 87 Q48 99 68 80 C80 83 85 99 99 108 C112 119 135 125 151 113 Q166 103 181 100 Q212 90 232 63 Q214 101 188 107 L153 124 L130 144 L84 139 L65 100 L15 104Z"/>
+      <path fill="#647e8a" d="M76 38 Q86 50 83 62 Q82 64 81 60 Q78 50 67 43Z M88 46 Q99 59 96 71 Q91 61 85 60 Q88 55 88 46Z M103 59 Q115 68 115 85 Q111 77 105 74 Q106 68 100 63Z M120 62 Q134 68 135 88 Q131 82 124 79 Q126 72 116 66Z M140 63 Q156 68 157 87 Q149 78 144 78 Q145 72 137 67Z M162 69 Q173 73 177 87 Q168 82 166 81Z M184 77 L194 79 L200 86 Q190 85 184 77Z"/>
+      <path fill="none" stroke="#e0eabb" stroke-width="2.1" d="M17 58 Q24 54 32 55 M99 70 L103 72 M117 73 L120 75 M138 72 L141 73 M159 77 L162 79"/>
+    </g>
+    <!-- The rear of the gape is webbed; daylight shows between the front teeth. -->
+    <path fill="#9c6263" stroke-width="1.2" d="M42 75 Q53 75 65 70 Q65 82 53 88 L35 90 Q48 83 42 75Z"/>
+    <path fill="#d89082" stroke="none" d="M24 89 Q34 84 44 84 Q51 83 57 80 Q49 90 35 91Z"/>
+    <path fill="#fff1cf" stroke="#746b53" stroke-width=".8" d="M16 76 L19 81 Q21 79 21 76Z M24 76 Q25 82 28 84 L30 75Z M33 75 L36 81 L39 75Z M43 75 L46 80 L49 75Z M52 75 L54 78 L57 74Z M24 89 L26 85 L28 89Z M32 89 L35 84 L37 88Z"/>
+    <path fill="none" stroke-width="1.45" d="M17 88 Q39 95 58 81 Q64 76 66 70 M68 87 Q76 84 78 75"/>
+    <!-- The near thigh turns forward into a knee, then back to the raised hock. -->
+    <path fill="url(#fern)" d="M143 89 C158 90 165 105 157 119 Q154 125 141 135 L153 149 Q157 153 153 160 L143 174 Q141 178 142 181 Q139 185 131 184 L106 184 Q103 182 108 179 L119 175 L113 176 Q111 174 116 172 Q124 169 132 171 L141 155 L121 142 Q113 137 116 128 C119 119 116 109 122 102"/>
+    <path fill="#47715b" stroke="none" opacity=".48" d="M156 106 Q161 119 135 135 L150 152 Q153 155 147 161 L149 154 L126 138 Q121 134 128 129 Q145 122 156 106Z"/>
+    <path fill="url(#horn)" stroke-width="1" d="M115 174 Q110 173 106 177 Q111 177 116 176Z M110 179 Q105 177 101 183 Q106 183 111 182Z M121 180 Q115 179 111 185 Q117 185 122 183Z"/>
+    <path fill="url(#fern)" d="M97 102 Q103 105 100 114 Q98 120 89 122 L82 126 L79 132 Q76 132 78 125 L73 129 Q71 129 73 124 Q76 119 82 118 L90 114 L91 107"/>
+    <path fill="url(#horn)" d="M58 49 Q65 40 65 23 Q76 31 74 46 L69 52Z"/>
+    <path fill="#9eb77a" d="M49 56 Q53 49 60 48 Q67 44 74 46 Q70 52 62 53 Q56 56 49 56Z" stroke-width="1.5"/>
+    <path fill="#ffdda1" stroke-width="1.6" d="M49 59 Q55 54 64 54 Q63 63 55 64 Q51 64 49 59Z"/>
+    <ellipse cx="55.5" cy="59" rx="2.6" ry="3.6" fill="#34443b" stroke="none"/><circle cx="54.7" cy="57.7" r="1" fill="#fff8dc" stroke="none"/>
+    <path fill="#486951" stroke="none" d="M17 63 Q18 59 23 61 Q24 64 19 65 Q17 65 17 63Z"/>
+    <g fill="none" stroke-width="1.15" stroke="#57755a"><path d="M30 61 Q36 58 42 60 M17 70 L20 70 M26 69 L28 69 M53 68 Q60 69 66 62 M69 67 Q75 63 76 56 M84 88 Q92 91 95 98 M103 112 Q108 116 112 116 M121 132 Q122 136 127 138 M134 176 L128 179"/></g>
+  </g>
+</svg>

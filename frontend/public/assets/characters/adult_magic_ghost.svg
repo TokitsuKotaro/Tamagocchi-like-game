@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <defs>
+    <radialGradient id="linen" cx="36%" cy="27%" r="83%"><stop stop-color="#fffefa"/><stop offset=".47" stop-color="#f0edf8"/><stop offset=".78" stop-color="#d0cbdf"/><stop offset="1" stop-color="#a8a0bf"/></radialGradient>
+    <linearGradient id="fold" x2=".94" y2=".25"><stop stop-color="#b4aac7"/><stop offset=".5" stop-color="#fffaf8"/><stop offset="1" stop-color="#c5bdd5"/></linearGradient>
+    <linearGradient id="cap" x2=".4" y2="1"><stop stop-color="#e5dbed"/><stop offset=".52" stop-color="#bdaacf"/><stop offset="1" stop-color="#9786b3"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#82738f" stop-opacity=".26"/><stop offset="1" stop-color="#82738f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="108" cy="196" rx="54" ry="7" fill="url(#shadow)"/>
+  <g stroke="#81788f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#b7abc8" d="M26 160 Q46 149 62 144 Q92 139 113 155 Q134 147 165 147 L176 166 Q165 180 152 173 Q144 169 138 177 Q121 187 108 172 Q98 162 85 169 Q73 182 59 173 Q45 166 37 168Z"/>
+    <path fill="url(#linen)" d="M25 161 C48 150 47 118 55 91 C61 65 79 50 105 49 C135 47 152 66 154 93 C156 113 159 128 173 139 Q188 150 193 147 Q189 162 176 164 Q166 166 163 159 C165 177 153 186 144 180 C134 174 140 162 128 162 C117 162 117 180 104 183 C90 187 91 167 78 165 C63 162 63 176 50 174 Q40 173 40 165 Q31 168 25 161Z"/>
+    <g stroke="none" fill="url(#fold)">
+      <path d="M78 118 C75 141 66 154 60 166 Q52 178 45 170 C62 159 65 134 78 118Z"/>
+      <path d="M111 134 C115 149 115 160 107 176 Q101 186 97 178 C105 168 108 151 111 134Z"/>
+      <path d="M143 115 C141 138 158 150 157 168 Q155 182 147 178 C153 164 135 142 143 115Z"/>
+    </g>
+    <path fill="#fff" opacity=".42" stroke="none" d="M65 93 Q74 63 92 65 Q75 72 70 99 Q66 108 65 93Z"/>
+    <path fill="url(#cap)" d="M68 68 C73 46 82 27 105 24 C133 20 144 41 148 54 Q153 69 167 68 Q158 79 146 74 C131 69 130 57 121 53 Q93 49 68 68Z"/>
+    <path fill="none" stroke="#a292b9" stroke-width="1.4" d="M91 40 Q106 29 118 33 M130 45 Q135 48 139 59"/>
+    <path fill="#eee6f3" d="M66 65 Q87 45 120 46 Q129 48 129 56 Q97 55 70 76 Q63 74 66 65Z"/>
+    <path fill="#f4d897" stroke="#b19872" d="M165 67 Q169 62 173 67 Q179 69 175 75 Q171 81 165 77 Q159 74 165 67Z"/>
+    <g fill="none" stroke="#595064"><path d="M65 96 Q70 103 78 99 M95 97 Q104 104 113 97" stroke-width="3"/><path d="M67 91 Q72 89 76 91 M98 90 Q105 88 111 91" stroke-width="1.3"/></g>
+    <path d="M82 113 C82 108 88 106 90 111 C93 117 88 122 85 120 Q82 119 82 113Z" fill="#766074" stroke="#645365"/>
+    <g stroke="none" fill="#e6afb8" opacity=".58"><ellipse cx="64" cy="105" rx="6" ry="2.8"/><ellipse cx="115" cy="106" rx="7" ry="3"/></g>
+    <path fill="url(#linen)" d="M125 115 C125 122 121 126 114 128 Q108 129 106 125 Q104 121 109 116 Q119 109 121 103"/>
+  </g>
+</svg>

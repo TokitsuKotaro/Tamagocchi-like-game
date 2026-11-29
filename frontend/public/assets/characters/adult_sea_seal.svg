@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="sand" cx=".34" cy=".27" r=".84"><stop stop-color="#fff1cf"/><stop offset=".43" stop-color="#e9ceaa"/><stop offset=".74" stop-color="#cfaf92"/><stop offset="1" stop-color="#ae9184"/></radialGradient>
+    <linearGradient id="paddle" x1=".3" y1="0" x2=".65" y2="1"><stop stop-color="#e5c5a4"/><stop offset=".55" stop-color="#c8a68d"/><stop offset="1" stop-color="#9e8179"/></linearGradient>
+    <linearGradient id="cream" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#fff7df"/><stop offset="1" stop-color="#efd7b5"/></linearGradient>
+  </defs>
+  <g stroke="#947b72" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M150 120C159 110 158 98 157 89 155 77 160 68 164 70 168 71 166 80 169 84 172 91 176 105 167 120L158 128Z" fill="url(#paddle)"/>
+    <path d="M64 130C61 143 52 153 38 157 30 159 27 155 31 150 36 145 39 133 44 126Z" fill="url(#paddle)"/>
+    <path d="M20 77C20 54 33 41 54 40 73 38 86 47 92 65 96 76 109 78 124 85 140 92 146 107 155 111 163 114 169 102 175 96 182 87 190 84 191 89 191 92 188 98 189 100 191 103 187 112 183 118 178 127 169 132 159 133 141 139 134 150 107 154 82 158 53 149 38 131 29 120 28 107 24 100 18 94 16 84 20 77Z" fill="url(#sand)"/>
+  </g>
+  <path d="M26 95C37 104 55 107 72 96 66 109 50 109 51 120 52 133 71 144 92 148 64 148 43 135 36 120 32 112 29 102 26 95Z" fill="url(#cream)" opacity=".86"/>
+  <g fill="#ad907d" opacity=".58"><path d="M98 84Q103 79 111 85 113 92 105 90Z M116 92Q122 87 130 96 130 102 121 99Z M102 98Q106 94 110 99 112 105 104 103Z M135 104Q140 101 144 108 143 113 138 110Z"/></g>
+  <path d="M79 111C91 115 94 130 104 144 109 152 118 157 117 161 113 167 98 162 89 156 76 147 68 129 70 119" fill="url(#paddle)" stroke="#987d72" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M84 132Q95 151 108 157M165 124Q178 114 185 101" fill="none" stroke="#f1d5b5" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M23 82C22 75 31 70 38 74 50 66 66 73 65 82 65 92 54 98 42 98 31 99 23 91 23 82Z" fill="url(#cream)"/>
+  <g fill="none" stroke="#514244" stroke-width="3.5" stroke-linecap="round"><path d="M23 71Q26 62 32 68M51 65Q58 55 65 63"/></g>
+  <path d="M31 76C32 73 42 71 45 74 48 77 41 84 38 84 35 84 30 79 31 76Z" fill="#605053"/>
+  <path d="M38 83Q40 89 36 90 31 92 28 87M39 87Q46 96 56 84" fill="none" stroke="#695152" stroke-width="2.6" stroke-linecap="round"/>
+  <g fill="none" stroke="#967b70" stroke-width="1.7" stroke-linecap="round"><path d="M29 82Q19 78 10 80M29 86Q16 85 8 90M53 79Q68 72 80 74M55 83Q71 78 82 82"/></g>
+</svg>

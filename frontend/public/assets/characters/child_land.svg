@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>もふっこ</title>
+  <defs>
+    <radialGradient id="coat" cx="65%" cy="22%" r="83%">
+      <stop stop-color="#dfedc4"/><stop offset=".48" stop-color="#b5d5a1"/><stop offset="1" stop-color="#81aa91"/>
+    </radialGradient>
+    <radialGradient id="wool" cx="40%" cy="27%" r="77%">
+      <stop stop-color="#fffef9"/><stop offset=".57" stop-color="#fcf7e9"/><stop offset="1" stop-color="#d9d4c8"/>
+    </radialGradient>
+    <linearGradient id="ear" x2=".65" y2="1">
+      <stop stop-color="#fff9ec"/><stop offset="1" stop-color="#c9c2b8"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="104" cy="172" rx="71" ry="6" fill="#adb79f" opacity=".23"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M142 119 C151 110 155 105 165 106 Q163 108 163 111 Q178 108 179 118 L176 117 Q184 130 173 137 Q165 144 154 138Z" fill="url(#coat)" stroke="#7f9b83" stroke-width="1.8"/>
+    <path d="M67 139 Q79 140 84 152 L79 165 Q73 172 61 169 Q56 168 58 163 Q59 160 64 157Z" fill="#8fae96" stroke="#768f7d" stroke-width="1.8"/>
+    <path d="M66 98 C84 86 102 81 122 87 Q134 89 142 96 L139 91 Q153 97 159 109 L159 104 Q169 116 168 130 L171 127 Q172 145 158 156 Q151 162 137 164 Q129 172 114 172 Q104 172 106 166 L108 163 Q99 162 92 158 Q89 164 88 168 Q85 175 74 175 Q66 175 67 170 Q66 167 71 163 Q74 158 73 152 Q64 146 62 135 L60 138 Q56 129 59 116Z" fill="url(#coat)" stroke="#748e77" stroke-width="2.2"/>
+    <path d="M153 120 Q162 141 148 150 Q137 159 120 156 Q125 149 123 142 Q130 147 138 143 Q149 139 153 120Z" fill="#8cb195" opacity=".52"/>
+    <path d="M143 131 Q138 126 131 129 Q119 134 119 148 Q119 153 115 157 M127 161 Q118 159 111 163 M77 174 Q76 171 80 168 M84 173 L86 169 M111 171 Q110 168 114 166 M118 171 L121 167" fill="none" stroke="#738e7a" stroke-width="1.4"/>
+    <path d="M68 116 Q90 126 104 112 Q102 126 91 134 L95 133 Q90 144 80 149 Q82 143 77 140 Q69 135 68 116Z" fill="#e1e7c9"/>
+    <path d="M43 70 C32 70 23 60 25 46 Q25 40 31 43 Q44 46 53 60Z" fill="url(#ear)" stroke="#a79d92" stroke-width="1.8"/>
+    <path d="M30 48 Q40 51 46 62 Q34 60 30 48Z" fill="#ddb9ae"/>
+    <path d="M32 83 Q29 71 40 61 L35 62 Q39 49 53 45 Q47 44 46 46 Q52 34 70 34 Q66 31 61 32 Q72 24 86 31 Q85 28 82 26 Q98 26 107 39 Q116 39 123 49 L118 47 Q131 59 128 74 Q134 80 133 89 L129 87 Q132 99 121 109 L122 104 Q113 121 98 123 L101 119 Q84 130 66 122 Q56 125 46 116 L49 117 Q34 114 31 102 L28 104 Q25 95 32 83Z" fill="url(#wool)" stroke="#aaa398" stroke-width="2.1"/>
+    <path d="M109 55 Q120 47 128 52 Q137 60 133 77 Q131 87 122 91 L123 87 Q116 91 111 88 Q118 78 114 70 Q112 63 107 60" fill="url(#ear)" stroke="#aaa398" stroke-width="1.7"/>
+    <path d="M117 58 Q128 53 129 66 Q129 73 125 80 Q125 66 117 58Z" fill="#e4c7ba"/>
+    <path d="M43 60 Q47 53 53 53 M59 44 Q66 38 72 41 M76 46 Q84 38 92 43 M43 106 Q47 113 54 112 M98 108 Q104 106 106 100 M127 99 L124 103" fill="none" stroke="#d6cebd" stroke-width="1.7"/>
+    <path d="M35 88 Q41 86 44 90 Q40 94 35 91Z M85 92 Q90 86 97 90 Q94 95 85 95Z" fill="#ebc9bd"/>
+    <g fill="#473e39">
+      <path d="M40 80 C40 73 47 71 49 77 C51 84 46 87 42 85 Q40 84 40 80Z M78 82 C77 74 86 71 88 78 C90 85 86 89 81 87 Q79 86 78 82Z"/>
+      <path d="M55 90 Q58 87 64 90 Q65 92 60 95 Q57 95 55 92Z"/>
+    </g>
+    <g fill="#fffdf5"><circle cx="44" cy="77" r="1.5"/><circle cx="82" cy="78" r="1.8"/></g>
+    <path d="M60 95 Q61 101 55 100 M60 96 Q62 102 68 98" fill="none" stroke="#79665b" stroke-width="1.45"/>
+    <path d="M135 100 Q141 102 144 107 M145 104 L149 110 M101 141 L98 146" fill="none" stroke="#e1edce" stroke-width="2"/>
+  </g>
+</svg>

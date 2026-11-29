@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220">
+  <defs>
+    <linearGradient id="hide" x2="0.7" y2="1">
+      <stop stop-color="#ffaf87"/><stop offset=".42" stop-color="#df5952"/><stop offset="1" stop-color="#ad3946"/>
+    </linearGradient>
+    <linearGradient id="silk" x2=".4" y2="1">
+      <stop stop-color="#362936"/><stop offset=".64" stop-color="#58414c"/><stop offset="1" stop-color="#85616c"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".6" y2="1">
+      <stop stop-color="#fff1c9"/><stop offset="1" stop-color="#e5b577"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="121" cy="204" rx="51" ry="5" fill="#6c4750" opacity=".15"/>
+  <g stroke="#59313a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Membranes sag between the tips of the wing fingers. -->
+    <path fill="url(#silk)" d="M110 99 Q84 88 70 47 Q37 36 9 18 C23 43 31 80 26 132 Q42 105 58 117 Q66 122 69 139 Q78 112 91 120 L106 133Z"/>
+    <path fill="#bc4951" d="M110 99 Q87 91 74 44 Q43 36 9 18 Q36 38 65 49 Q43 76 26 132 Q50 84 68 58 Q65 86 69 139 Q72 95 75 63 Q85 97 106 113Z" stroke-width="1.4"/>
+    <path fill="url(#silk)" d="M129 101 C149 89 157 65 158 39 Q191 27 231 9 C215 35 207 71 213 114 Q201 99 187 102 Q169 106 166 127 Q155 107 144 122 L135 134Z"/>
+    <path fill="url(#hide)" d="M128 100 Q155 82 155 37 Q185 28 231 9 Q201 30 164 43 Q196 65 213 114 Q190 74 164 51 Q175 87 166 127 Q168 84 158 56 Q151 94 133 116Z" stroke-width="1.4"/>
+    <!-- Tail and far limbs sit behind the chest. -->
+    <path fill="url(#hide)" d="M127 145 C157 157 167 127 194 134 C214 139 219 158 209 173 C210 155 202 148 191 148 C169 148 164 180 130 177 Q114 174 113 163Z"/>
+    <path fill="#aa4050" d="M103 148 C91 147 84 157 87 168 Q89 175 96 180 L91 190 L81 193 Q75 195 76 199 Q77 201 83 200 L98 199 Q102 199 103 195 L110 180 Q112 177 109 172 L114 158Z"/>
+    <path fill="#fff0d2" stroke-width="1.2" d="M80 195 Q76 194 72 200 Q77 200 81 198Z M86 196 Q82 196 79 201 Q84 201 87 199Z"/>
+    <path fill="#c44b50" d="M107 102 Q97 108 88 111 L77 99 Q75 93 71 94 L72 101 L66 98 Q62 98 66 104 L75 109 Q84 126 91 123 L110 114Z"/>
+    <!-- The cheek, tall neck, shoulder and rump form a single silhouette. -->
+    <path fill="url(#hide)" d="M82 70 Q85 60 98 55 Q105 41 116 40 L125 32 L122 43 L135 38 L128 50 L140 48 L131 58 L139 62 L129 66 C129 83 130 93 140 106 C154 122 156 145 145 160 C136 176 108 183 93 166 C80 150 85 135 95 118 C104 103 109 87 106 75 Q97 83 91 81 Q85 79 82 70Z"/>
+    <path fill="url(#gold)" stroke="#a97655" stroke-width="1.4" d="M90 75 Q101 75 111 62 Q120 65 118 79 C114 103 119 114 131 130 Q144 146 136 159 Q128 175 109 171 Q89 166 88 147 Q88 134 99 117 Q112 97 110 74 Q98 85 91 80Z"/>
+    <path fill="none" stroke="#c19464" stroke-width="1.5" d="M109 92 Q114 94 117 90 M104 113 Q111 118 119 113 M95 133 Q110 143 127 131 M94 151 Q113 163 136 147"/>
+    <path fill="url(#hide)" d="M141 143 C152 150 152 161 145 169 Q142 173 137 176 L145 188 Q147 192 144 198 L142 201 Q139 204 133 204 L117 204 Q111 204 114 200 Q116 197 126 195 L131 192 L121 180 Q115 174 119 165 C123 157 122 151 127 147"/>
+    <path fill="url(#hide)" d="M127 102 Q136 101 139 113 L146 121 L157 109 L158 101 Q160 98 162 103 L162 108 L167 104 Q171 103 169 108 L164 115 L151 132 Q146 136 141 130 L128 120"/>
+    <g fill="#fff0d2" stroke-width="1.2">
+      <path d="M117 199 Q112 198 109 204 Q114 204 118 202Z M124 200 Q119 199 115 205 Q120 205 125 203Z"/>
+    </g>
+    <path fill="#493440" d="M103 49 Q99 40 101 27 Q105 37 112 43Z M115 44 Q129 36 134 22 Q133 37 124 47Z"/>
+    <path fill="#ffe299" d="M99 60 L114 52 Q111 64 101 64Z" stroke-width="1.5"/>
+    <path d="M106 58 L106 61" fill="none"/>
+    <path d="M86 69 L89 68 M84 73 Q91 77 102 70" fill="none" stroke-width="1.6"/>
+    <path d="M91 75 L94 79 L96 74" fill="#fff3d9" stroke-width="1"/>
+  </g>
+</svg>
