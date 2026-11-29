@@ -37,26 +37,28 @@ export function EncyclopediaModal({ open, onClose, encyclopedia }: EncyclopediaM
         </button>
       </div>
 
-      <div className="grid flex-1 grid-cols-3 content-start gap-2 overflow-y-auto p-3">
+      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-5 gap-2 p-3">
         {ALL_SPECIES_IDS.map((id) => {
           const info = SPECIES[id]
           const isOwned = owned.has(id)
           return (
             <div
               key={id}
-              className={`flex flex-col items-center justify-center gap-1 rounded-3xl border-2 p-2 text-center shadow-sm ${
+              className={`flex min-h-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-3xl border-2 p-2 text-center shadow-sm ${
                 isOwned ? 'border-[#e8d3b5] bg-white' : 'border-dashed border-[#e8d3b5] bg-[#f7e8d0]/40'
               }`}
             >
               {isOwned ? (
                 <>
-                  <CharacterImage speciesId={id} className="h-16 w-16" />
-                  <p className="text-[11px] font-bold leading-tight text-[#6b4f3a]">{info.name}</p>
+                  <div className="flex min-h-0 w-full flex-1 items-center justify-center">
+                    <CharacterImage speciesId={id} className="h-full w-full object-contain" />
+                  </div>
+                  <p className="shrink-0 text-[11px] font-bold leading-tight text-[#6b4f3a]">{info.name}</p>
                 </>
               ) : (
                 <>
-                  <span className="flex h-16 w-16 items-center justify-center text-4xl text-[#c9b294]">？</span>
-                  <p className="text-[11px] font-bold text-[#c9b294]">？？？</p>
+                  <span className="flex min-h-0 flex-1 items-center justify-center text-6xl text-[#c9b294]">？</span>
+                  <p className="shrink-0 text-[11px] font-bold text-[#c9b294]">？？？</p>
                 </>
               )}
             </div>
