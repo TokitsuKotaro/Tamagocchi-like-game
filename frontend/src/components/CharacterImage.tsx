@@ -7,12 +7,19 @@ interface CharacterImageProps {
   className?: string
 }
 
-export function CharacterImage({ speciesId, className }: CharacterImageProps) {
-  const [failedId, setFailedId] = useState<SpeciesId | null>(null)
-  const info = SPECIES[speciesId]
-  const failed = failedId === speciesId
+const EXTENSIONS = ['svg', 'png'] as const
 
-  if (failed) {
+export function CharacterImage({ speciesId, className }: CharacterImageProps) {
+  const [failed, setFailed] = useState<{ id: SpeciesId; exts: string[] }>({
+    id: speciesId,
+    exts: [],
+  })
+  const info = SPECIES[speciesId]
+  const failedExts = failed.id === speciesId ? failed.exts : []
+  const ext = EXTENSIONS.find((e) => !failedExts.includes(e))
+  const allFailed = ext === undefined
+
+  if (allFailed) {
     return (
       <div
         className={`flex flex-col items-center justify-center gap-2 ${className ?? ''}`}
@@ -29,10 +36,17 @@ export function CharacterImage({ speciesId, className }: CharacterImageProps) {
 
   return (
     <img
-      src={`/assets/characters/${speciesId}.png`}
+      key={ext}
+      src={`/assets/characters/${speciesId}.${ext}`}
       alt={info.name}
       draggable={false}
-      onError={() => setFailedId(speciesId)}
+      onError={() =>
+        setFailed((prev) =>
+          prev.id === speciesId
+            ? { id: speciesId, exts: [...prev.exts, ext] }
+            : { id: speciesId, exts: [ext] },
+        )
+      }
       className={`object-contain drop-shadow-md ${className ?? ''}`}
     />
   )

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="shell" cx=".32" cy=".28" r=".84"><stop stop-color="#fffdf1"/><stop offset=".5" stop-color="#f7e8cc"/><stop offset=".81" stop-color="#dfc39e"/><stop offset="1" stop-color="#b89c84"/></radialGradient>
+    <linearGradient id="wash" x2=".8" y2="1"><stop stop-color="#aedcde"/><stop offset="1" stop-color="#87b9c4"/></linearGradient>
+    <pattern id="flecks" width="27" height="31" patternUnits="userSpaceOnUse"><g fill="#b19179"><ellipse cx="3" cy="5" rx="1.1" ry=".7"/><circle cx="17" cy="18" r=".75"/><circle cx="21" cy="16" r=".45"/></g></pattern>
+    <path id="oval" d="M110 18 C132 20 151 56 157 93 C165 137 144 169 113 177 C82 185 50 169 42 139 C34 108 49 68 72 38 Q93 13 110 18Z"/>
+    <clipPath id="edge"><use href="#oval"/></clipPath>
+    <radialGradient id="shade"><stop stop-color="#967a62" stop-opacity=".29"/><stop offset="1" stop-color="#967a62" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="98" cy="179" rx="57" ry="9" fill="url(#shade)"/>
+  <use href="#oval" fill="url(#shell)" stroke="#b39779" stroke-width="2.2"/>
+  <g clip-path="url(#edge)">
+    <path d="M42 100 Q47 73 71 67 C84 65 85 80 72 89 Q62 97 60 110 Q53 121 46 117Z" fill="url(#wash)"/>
+    <path d="M132 44 Q139 35 144 40 L145 52 L156 58 L148 65 L150 79 L138 74 L129 79 L131 65 L121 59 L132 56Z" fill="#c8afd1"/>
+    <path d="M118 162 Q120 143 142 140 Q142 156 122 164 Q132 158 137 149" fill="#a3bd91"/>
+    <path d="M40 143 Q57 136 66 147 C75 157 60 165 48 161Z" fill="#ceb5ca"/>
+    <use href="#oval" fill="url(#flecks)" opacity=".46"/>
+  </g>
+  <g fill="#c6aa86"><ellipse cx="99" cy="39" rx="2.1" ry="1.5"/><circle cx="105" cy="36" r="1.1"/><ellipse cx="130" cy="129" rx="1.7" ry="1.1"/></g>
+  <path d="M74 58 Q81 42 94 36" fill="none" stroke="#fffdf6" stroke-width="4.5" stroke-linecap="round" opacity=".81"/>
+  <g fill="#dea499" opacity=".65"><ellipse cx="63" cy="126" rx="7" ry="3.7"/><ellipse cx="117" cy="130" rx="8" ry="3.9"/></g>
+  <path d="M65 116 Q71 109 78 116 M104 119 Q112 112 119 120 M80 132 Q87 139 96 133" fill="none" stroke="#69513e" stroke-width="3" stroke-linecap="round"/>
+</svg>

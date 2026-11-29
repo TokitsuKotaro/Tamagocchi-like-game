@@ -1,0 +1,27 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="reef" x1="0" y1="0" x2="1" y2=".45">
+      <stop stop-color="#ffac86"/><stop offset=".24" stop-color="#ffd57c"/><stop offset=".46" stop-color="#dce993"/><stop offset=".65" stop-color="#7fd8be"/><stop offset=".84" stop-color="#78bdd4"/><stop offset="1" stop-color="#b59bd4"/>
+    </linearGradient>
+    <linearGradient id="silk" x2=".35" y2="1"><stop stop-color="#af78a9"/><stop offset=".42" stop-color="#f49b9c"/><stop offset=".79" stop-color="#ffe5af"/><stop offset="1" stop-color="#db888b"/></linearGradient>
+    <linearGradient id="glaze" x1=".42" y1="0" x2=".55" y2="1"><stop stop-color="#fff6d8" stop-opacity=".75"/><stop offset=".39" stop-color="#fff6d8" stop-opacity="0"/><stop offset=".83" stop-color="#4a7595" stop-opacity=".26"/><stop offset="1" stop-color="#fff6cf" stop-opacity=".85"/></linearGradient>
+    <path id="flank" d="M17 102C24 99 30 86 42 77 61 61 78 55 96 61 119 68 131 94 149 94L157 93Q162 98 157 105C138 106 134 116 119 128 96 151 71 150 49 136 35 128 29 117 20 114Q14 112 18 108 11 107 17 102Z"/>
+    <clipPath id="mask"><use href="#flank"/></clipPath>
+  </defs>
+  <g fill="url(#silk)" stroke="#966782" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M48 79C67 61 79 34 113 24 105 35 106 40 109 42 128 40 137 36 152 32 139 49 129 61 125 74Q130 85 144 93L115 94Z"/>
+    <path d="M66 137C91 148 113 160 146 158 132 141 122 132 135 112L107 119Z"/>
+    <path d="M147 99C166 95 171 72 189 63 184 81 183 94 187 101 180 107 179 122 185 135 168 129 165 113 149 106Z"/>
+  </g>
+  <g fill="none" stroke="#fff1cb" stroke-width="2" opacity=".73" stroke-linecap="round"><path d="M76 64Q88 41 103 32M96 64Q116 50 138 40M105 135Q118 149 136 153M159 98Q174 85 183 72M160 104Q171 110 179 122"/></g>
+  <path d="M65 134C65 151 54 169 44 176 60 171 75 150 78 140" fill="#db909e"/>
+  <use href="#flank" fill="url(#reef)"/>
+  <g clip-path="url(#mask)">
+    <path d="M58 63C71 78 71 99 58 121 82 103 84 78 77 58Z" fill="#e49366"/><path d="M84 55C102 79 98 104 78 135 109 111 115 76 106 58Z" fill="#409eaa"/><path d="M112 67C131 88 119 114 106 133 130 120 143 94 132 77Z" fill="#657da9"/>
+    <use href="#flank" fill="url(#glaze)"/>
+  </g>
+  <use href="#flank" fill="none" stroke="#806d81" stroke-width="2.4"/>
+  <path d="M56 93Q67 113 51 126M18 108Q25 111 31 106" fill="none" stroke="#b47768" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M65 109C78 103 90 109 104 113 95 125 82 132 71 124Q66 121 65 116" fill="url(#silk)" stroke="#a77586" stroke-width="2"/><path d="M71 114Q83 115 95 115" fill="none" stroke="#ffebc8" stroke-width="2"/>
+  <path d="M32 97C32 88 45 84 49 93 53 103 37 110 33 101Z" fill="#fff0c8"/><path d="M34 97C33 89 44 87 46 95 48 103 36 106 34 97Z" fill="#383646"/><circle cx="38" cy="93" r="2.3" fill="#fff"/>
+</svg>

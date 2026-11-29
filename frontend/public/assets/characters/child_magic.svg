@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="amber" cx=".35" cy=".27" r=".9"><stop stop-color="#fff6c7"/><stop offset=".4" stop-color="#ffe493"/><stop offset=".73" stop-color="#efc368"/><stop offset="1" stop-color="#cf9861"/></radialGradient>
+    <linearGradient id="glint" x2=".92" y2="1"><stop stop-color="#fffee6"/><stop offset="1" stop-color="#fff0b2" stop-opacity=".15"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#a6896e" stop-opacity=".3"/><stop offset="1" stop-color="#a6896e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="101" cy="176" rx="43" ry="6" fill="url(#shadow)"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M86 69 C94 54 101 30 112 22 Q118 18 119 27 L126 67 Q127 73 134 75 L169 85 Q179 89 170 97 L140 117 Q135 121 135 129 L136 157 Q136 168 127 162 L99 143 Q93 139 88 142 L57 154 Q45 158 49 146 L61 112 Q62 108 57 102 L34 79 Q27 69 40 69 L77 73 Q83 74 86 69Z" fill="url(#amber)" stroke="#b78c52" stroke-width="2.2"/>
+    <path d="M111 28 Q99 51 90 72 Q86 82 79 84 Q91 81 99 78 Q104 67 113 42Z M39 75 Q60 92 67 99 Q77 91 84 89 Q67 83 39 75Z" fill="url(#glint)"/>
+    <path d="M169 91 L137 110 Q127 115 124 126 Q129 140 132 156 Q130 136 132 123 Q133 117 139 113Z M53 149 Q72 130 79 127 Q88 134 96 137 Q88 136 82 140Z" fill="#cd9859" opacity=".39"/>
+    <path d="M107 38 L101 52 M49 74 Q59 74 65 76" fill="none" stroke="#fff9cf" stroke-width="2.8"/>
+    <path d="M70 103 Q75 95 83 101 M104 106 Q111 98 119 105 M84 116 Q91 124 99 116" fill="none" stroke="#655038" stroke-width="3"/>
+    <g fill="#edac8b"><ellipse cx="65" cy="111" rx="5.5" ry="3"/><ellipse cx="122" cy="115" rx="6" ry="3.2"/></g>
+    <g fill="#fff7d4"><circle cx="110" cy="68" r="1.9"/><circle cx="114" cy="74" r="1"/><circle cx="104" cy="72" r=".9"/></g>
+    <g fill="#fff0b6" stroke="#ccab66" stroke-width="1.2"><path d="M52 39 Q53 46 60 47 Q53 49 52 56 Q51 49 44 48 Q51 46 52 39Z"/><path d="M159 127 Q160 133 165 134 Q160 135 159 142 Q157 136 153 135 Q158 133 159 127Z"/></g>
+  </g>
+</svg>

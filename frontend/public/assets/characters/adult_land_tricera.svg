@@ -1,0 +1,37 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200">
+  <defs>
+    <linearGradient id="clay" x2=".28" y2="1"><stop stop-color="#f2ce8e"/><stop offset=".43" stop-color="#dda562"/><stop offset=".78" stop-color="#be834f"/><stop offset="1" stop-color="#b47a50"/></linearGradient>
+    <linearGradient id="shield" x2=".65" y2=".9"><stop stop-color="#f9d99c"/><stop offset=".42" stop-color="#e9b178"/><stop offset=".73" stop-color="#cb9362"/><stop offset="1" stop-color="#a77351"/></linearGradient>
+    <linearGradient id="ivory" x2=".32" y2="1"><stop stop-color="#fff4d6"/><stop offset=".6" stop-color="#efdbb6"/><stop offset="1" stop-color="#c9ad88"/></linearGradient>
+  </defs>
+  <ellipse cx="122" cy="178" rx="77" ry="5" fill="#856953" opacity=".15"/>
+  <g stroke="#77533e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Two lifted heels behind the weight-bearing limbs. -->
+    <path fill="#b08260" d="M108 112 Q123 116 121 135 L123 151 Q124 157 129 162 Q132 166 127 168 L114 169 Q109 169 108 165 L102 149 L98 133Z"/>
+    <path fill="#ac7e5e" d="M171 106 Q185 106 187 121 Q187 134 181 141 L191 151 Q195 155 192 160 L189 167 Q185 170 174 168 Q170 168 172 164 L176 157 L161 146 Q156 141 159 133Z"/>
+    <!-- Shoulder, arched back, tapering tail and both planted legs share the same contour. -->
+    <path fill="url(#clay)" d="M68 100 C73 80 94 68 118 69 C144 62 166 68 181 82 C193 93 197 103 211 110 Q222 116 234 112 C227 122 211 125 195 120 L180 116 Q181 131 166 144 L167 156 Q168 162 165 169 L164 174 Q159 177 144 176 Q137 176 139 172 Q141 168 150 166 L150 156 L145 144 Q130 149 109 143 Q103 143 97 139 Q93 146 88 151 L85 165 Q86 171 82 176 Q78 179 60 178 Q54 177 58 172 L67 166 L70 149 Q67 138 68 128 Q59 118 68 100Z"/>
+    <path fill="#bc8250" opacity=".54" stroke="none" d="M112 71 Q127 68 126 91 Q120 77 112 71Z M132 68 Q147 70 148 89 Q141 79 134 78Z M153 71 Q165 74 169 88 Q161 80 155 80Z M172 78 Q181 81 186 95 L178 89Z"/>
+    <path fill="#f6db9f" opacity=".65" stroke="none" d="M102 121 Q118 138 145 128 Q141 135 144 140 Q120 147 99 135Z M178 106 Q207 126 226 116 Q208 127 181 115Z"/>
+    <path fill="#ab7551" opacity=".52" stroke="none" d="M173 108 Q177 126 161 140 Q156 144 160 155 Q162 162 158 168 L163 167 Q167 160 164 148 Q163 142 168 137 Q182 124 176 110Z M95 128 Q98 135 86 150 L81 168 L75 170 Q78 157 79 146Z"/>
+    <path fill="none" stroke-width="1.45" d="M150 109 Q139 120 142 133 Q142 140 146 145 M96 116 Q103 128 97 139 M150 155 Q154 157 157 155 M69 154 Q73 156 77 154"/>
+    <g fill="#dfc093" stroke-width="1.1"><path d="M58 173 Q62 169 64 173 L63 177 L57 177Z M65 177 Q66 170 70 172 Q72 173 71 178Z M74 178 Q75 172 79 173 L79 177Z M139 173 Q143 168 146 171 L145 175 L139 175Z M148 176 Q149 170 153 171 L154 176Z M157 175 Q158 170 161 171 L161 174Z"/></g>
+    <g fill="#f6d49a" stroke="none"><ellipse cx="123" cy="98" rx="3.4" ry="1.9"/><ellipse cx="131" cy="95" rx="2.1" ry="1.4"/><ellipse cx="135" cy="102" rx="2.9" ry="1.6"/><ellipse cx="158" cy="93" rx="2.7" ry="1.4"/><ellipse cx="164" cy="96" rx="1.6" ry="1.2"/></g>
+    <path fill="#dac19c" d="M43 93 Q34 82 25 58 Q39 71 54 80 Q59 87 55 94Z"/>
+    <!-- The scallops belong to the skull outline, not a plate floating behind it. -->
+    <path fill="url(#shield)" d="M19 110 Q24 103 32 100 Q38 91 49 82 Q52 74 52 61 Q50 52 55 49 Q59 47 63 49 Q63 37 70 35 Q75 34 79 38 Q83 28 90 28 Q97 28 99 36 Q108 30 114 36 Q118 40 115 47 Q126 46 128 54 Q130 60 123 65 Q133 69 129 77 Q127 81 121 82 Q126 91 119 96 Q115 99 109 97 Q110 106 102 111 Q95 115 85 112 Q80 115 74 125 Q67 137 52 138 Q38 139 23 133 Q18 132 16 125 Q14 117 19 110Z"/>
+    <path fill="#b77955" opacity=".56" stroke="none" d="M64 80 Q55 65 56 54 Q63 52 65 67Z M70 69 Q64 49 70 41 Q79 44 75 55Z M79 64 Q80 41 88 35 Q96 37 89 49Z M87 66 Q97 41 109 39 Q114 48 100 54Z M92 73 Q109 53 122 53 Q125 62 111 66Z M94 82 Q111 69 125 71 Q125 79 112 79Z M89 93 Q104 82 117 87 Q115 94 105 93Z"/>
+    <path fill="#f7d296" opacity=".8" stroke="none" d="M59 78 Q54 64 55 57 Q56 72 62 75Z M77 54 Q79 43 85 39 Q80 48 77 54Z M101 52 Q106 44 111 44 Q108 49 101 52Z M105 71 Q117 63 121 64 Q116 68 105 71Z"/>
+    <path fill="#f0c891" stroke="none" d="M24 120 Q42 124 54 117 Q66 111 74 96 Q73 112 64 122 Q51 138 31 131Z"/>
+    <path fill="none" stroke="#a17654" stroke-width="1.4" d="M78 80 Q86 88 82 99 Q80 108 74 113 M85 104 Q94 106 102 101 M52 129 Q64 126 68 119"/>
+    <path fill="url(#ivory)" d="M56 85 C49 74 37 58 36 42 C43 56 58 67 70 74 Q74 79 67 84 Q61 88 56 85Z"/>
+    <path fill="#e0ac73" stroke-width="1.55" d="M51 91 Q51 84 57 81 Q63 77 71 76 Q73 83 67 86 Q58 86 51 91Z"/>
+    <path fill="url(#ivory)" d="M23 105 Q17 99 16 84 Q23 92 33 97 Q36 100 32 104 Q27 107 23 105Z"/>
+    <path fill="none" stroke="#9c7759" stroke-width="1.25" d="M21 107 Q27 101 35 101 M55 75 Q59 74 60 71 M22 99 L25 97"/>
+    <path fill="#583f35" stroke-width="1.25" d="M50 97 Q53 90 61 91 Q63 99 57 101 Q52 102 50 97Z"/><circle cx="55" cy="95" r="1.8" fill="#fff4d8" stroke="none"/>
+    <path fill="#c5a47c" d="M20 110 Q10 112 10 121 Q10 127 15 131 Q15 125 23 123 Q29 120 30 116 Q24 117 20 110Z"/>
+    <ellipse cx="29" cy="110" rx="2.2" ry="1.45" fill="#75503d" stroke="none"/>
+    <path fill="none" stroke-width="1.7" d="M16 126 Q22 122 31 124 Q41 126 48 121"/>
+    <path fill="none" stroke="#a07552" stroke-width="1.1" d="M38 111 L41 110 M43 107 L45 106 M54 105 Q59 106 63 102"/>
+  </g>
+</svg>
