@@ -13,7 +13,7 @@ function RiceBall({ filled }: { filled: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`text-2xl leading-none transition-opacity ${filled ? 'opacity-100' : 'opacity-25 grayscale'}`}
+      className={`text-xl leading-none transition-opacity ${filled ? 'opacity-100' : 'opacity-25 grayscale'}`}
     >
       🍙
     </span>
@@ -24,7 +24,7 @@ function Heart({ filled }: { filled: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`text-2xl leading-none transition-opacity ${filled ? 'opacity-100' : 'opacity-25 grayscale'}`}
+      className={`text-xl leading-none transition-opacity ${filled ? 'opacity-100' : 'opacity-25 grayscale'}`}
     >
       ❤️
     </span>
