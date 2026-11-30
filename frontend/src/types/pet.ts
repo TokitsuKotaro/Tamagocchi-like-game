@@ -33,15 +33,39 @@ export interface PetState {
   hunger: number
   happiness: number
   poopCount: number
+  weight: number
+  sick: boolean
+  sickSince: number | null
+  dead: boolean
   points: PetPoints
   bornAt: number
   lastUpdatedAt: number
+}
+
+export type PetEventType =
+  | 'hungry'
+  | 'poop_full'
+  | 'sick'
+  | 'died'
+  | 'evolved'
+
+export interface PetEvent {
+  id: string
+  /** 実際に起きた時刻（unix秒） */
+  at: number
+  type: PetEventType
+  /** evolved の場合の新しい speciesId */
+  speciesId?: SpeciesId
 }
 
 export interface PetData {
   userId: string
   currentPet: PetState
   encyclopedia: SpeciesId[]
+  /** 直近のイベントログ（最大30件） */
+  events: PetEvent[]
+  /** この時刻より新しいイベントが「未読」 */
+  lastSeenAt: number
 }
 
 export type ActionType =
@@ -51,9 +75,11 @@ export type ActionType =
   | 'play'
   | 'pet'
   | 'clean'
+  | 'medicine'
 
 export interface ActionResult {
   data: PetData
   evolved: boolean
   previousSpeciesId: SpeciesId
+  died: boolean
 }

@@ -1,6 +1,7 @@
 interface ActionBarProps {
   onFeed: () => void
   onPlay: () => void
+  playEmoji: string
   onClean: () => void
   onOpenEncyclopedia: () => void
   poopCount: number
@@ -36,6 +37,7 @@ function ActionButton({ label, emoji, onClick, badge }: ActionButtonProps) {
 export function ActionBar({
   onFeed,
   onPlay,
+  playEmoji,
   onClean,
   onOpenEncyclopedia,
   poopCount,
@@ -43,7 +45,7 @@ export function ActionBar({
   return (
     <nav className="relative z-10 flex items-center justify-around gap-2 rounded-t-3xl border-t-4 border-[#e8d3b5] bg-[#f7e8d0]/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-2px_8px_rgba(0,0,0,0.05)]">
       <ActionButton label="ごはん" emoji="🍚" onClick={onFeed} />
-      <ActionButton label="あそぶ" emoji="⚽" onClick={onPlay} />
+      <ActionButton label="あそぶ" emoji={playEmoji} onClick={onPlay} />
       <ActionButton label="おそうじ" emoji="🧹" onClick={onClean} badge={poopCount} />
       <ActionButton label="ずかん" emoji="📖" onClick={onOpenEncyclopedia} />
     </nav>

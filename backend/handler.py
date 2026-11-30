@@ -4,6 +4,7 @@ Routes:
   GET  /pet?userId={id}  現在の状態を取得（遅延評価を実行して保存）
   POST /pet/action       {"userId": "...", "action": "feed_sea" | ...}
   POST /pet/reset        {"userId": "..."}
+  POST /pet/seen         {"userId": "..."}  イベントを既読にする
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from evolution import (
     apply_action,
     apply_time_elapsed,
     create_new_pet_data,
+    mark_seen,
     reset_pet,
 )
 
@@ -138,6 +140,20 @@ def _handle_action(event: Dict[str, Any]) -> Dict[str, Any]:
     return _response(200, result)
 
 
+def _handle_seen(event: Dict[str, Any]) -> Dict[str, Any]:
+    body, err = _parse_body(event)
+    if err:
+        return err
+    assert body is not None
+    user_id = body.get("userId")
+    if not isinstance(user_id, str) or not user_id.strip():
+        return _error(400, "userId を指定してください")
+    data = _load_pet(user_id.strip())
+    next_data = mark_seen(data, _now())
+    _save_pet(next_data)
+    return _response(200, next_data)
+
+
 def _handle_reset(event: Dict[str, Any]) -> Dict[str, Any]:
     body, err = _parse_body(event)
     if err:
@@ -175,6 +191,8 @@ def lambda_handler(event: Dict[str, Any], context: Any) -> Dict[str, Any]:
             return _handle_action(event)
         if method == "POST" and path.rstrip("/").endswith("/pet/reset"):
             return _handle_reset(event)
+        if method == "POST" and path.rstrip("/").endswith("/pet/seen"):
+            return _handle_seen(event)
         return _error(404, "Not Found")
     except ClientError as exc:
         print(f"DynamoDB error: {exc}")

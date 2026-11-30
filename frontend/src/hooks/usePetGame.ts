@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { SPECIES_BEHAVIOR } from '../constants/speciesBehavior'
 import { petRepository } from '../services/petRepository'
-import type { ActionType, PetData, SpeciesId } from '../types/pet'
+import { playSound, vibrate } from '../services/sound'
+import { unseenEvents } from '../services/evolution'
+import type { ActionType, PetData, PetEvent, SpeciesId } from '../types/pet'
 
 const USER_ID_KEY = 'henshin-tamago:userId'
 const DEFAULT_USER_ID = 'daughter-01'
@@ -29,8 +32,15 @@ export function usePetGame() {
   const [error, setError] = useState<string | null>(null)
   const [effects, setEffects] = useState<FloatingEffect[]>([])
   const [jumpKey, setJumpKey] = useState(0)
+  const [playSignal, setPlaySignal] = useState(0)
   const [evolutionNotice, setEvolutionNotice] = useState<SpeciesId | null>(null)
+  const [deathNotice, setDeathNotice] = useState(false)
+  const [idleReport, setIdleReport] = useState<{
+    events: PetEvent[]
+    now: number
+  } | null>(null)
   const effectId = useRef(0)
+  const prevSickRef = useRef<boolean | null>(null)
 
   const reload = useCallback(async (id: string, showSpinner = true) => {
     if (showSpinner) setLoading(true)
@@ -50,7 +60,12 @@ export function usePetGame() {
     petRepository
       .load(userId)
       .then((loaded) => {
-        if (!cancelled) setData(loaded)
+        if (cancelled) return
+        setData(loaded)
+        const unseen = unseenEvents(loaded)
+        if (unseen.length > 0) {
+          setIdleReport({ events: unseen, now: Math.floor(Date.now() / 1000) })
+        }
       })
       .catch((e: unknown) => {
         if (!cancelled)
@@ -63,6 +78,16 @@ export function usePetGame() {
       cancelled = true
     }
   }, [userId])
+
+  // 病気になった瞬間に音とバイブで知らせる
+  useEffect(() => {
+    const sick = data?.currentPet.sick ?? null
+    if (sick === true && prevSickRef.current === false) {
+      playSound('sick')
+      vibrate([200, 100, 200])
+    }
+    prevSickRef.current = sick
+  }, [data?.currentPet.sick])
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -84,20 +109,46 @@ export function usePetGame() {
   const performAction = useCallback(
     async (action: ActionType) => {
       const previousSpeciesId = data?.currentPet.speciesId
+      const wasDead = data?.currentPet.dead === true
       try {
         const result = await petRepository.performAction(userId, action)
         setData(result.data)
         setJumpKey((key) => key + 1)
-        if (action === 'pet') spawnEffect('💖')
-        else if (action === 'play') spawnEffect('🎵')
-        else if (action.startsWith('feed_')) spawnEffect('✨')
-        else if (action === 'clean') spawnEffect('🫧')
+        if (action === 'play') setPlaySignal((value) => value + 1)
+        if (action === 'pet') {
+          spawnEffect('💖')
+          playSound('pet')
+          vibrate(30)
+        } else if (action === 'play') {
+          spawnEffect(SPECIES_BEHAVIOR[result.data.currentPet.speciesId].playEffect)
+          playSound('play')
+          vibrate([20, 40, 20])
+        } else if (action.startsWith('feed_')) {
+          spawnEffect('✨')
+          playSound('feed')
+          vibrate(20)
+        } else if (action === 'clean') {
+          spawnEffect('🫧')
+          playSound('clean')
+          vibrate(20)
+        } else if (action === 'medicine') {
+          spawnEffect('💊')
+          playSound('medicine')
+          vibrate([30, 30, 30])
+        }
         const evolved =
           result.evolved ||
           (previousSpeciesId !== undefined &&
             result.data.currentPet.speciesId !== previousSpeciesId)
         if (evolved) {
           setEvolutionNotice(result.data.currentPet.speciesId)
+          playSound('evolve')
+          vibrate([100, 50, 100, 50, 200])
+        }
+        if (result.died || (!wasDead && result.data.currentPet.dead)) {
+          setDeathNotice(true)
+          playSound('death')
+          vibrate([300, 100, 300])
         }
       } catch (e) {
         setError(e instanceof Error ? e.message : 'アクションに しっぱいしました')
@@ -110,6 +161,8 @@ export function usePetGame() {
     const next = await petRepository.reset(userId)
     setData(next)
     setEvolutionNotice(null)
+    setDeathNotice(false)
+    setIdleReport(null)
   }, [userId])
 
   const changeUserId = useCallback((nextId: string) => {
@@ -121,6 +174,16 @@ export function usePetGame() {
 
   const dismissEvolutionNotice = useCallback(() => setEvolutionNotice(null), [])
 
+  const dismissIdleReport = useCallback(async () => {
+    setIdleReport(null)
+    try {
+      const next = await petRepository.markSeen(userId)
+      setData(next)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'きろくに しっぱいしました')
+    }
+  }, [userId])
+
   return {
     userId,
     data,
@@ -128,11 +191,15 @@ export function usePetGame() {
     error,
     effects,
     jumpKey,
+    playSignal,
     evolutionNotice,
+    deathNotice,
+    idleReport,
     performAction,
     reset,
     reload,
     changeUserId,
     dismissEvolutionNotice,
+    dismissIdleReport,
   }
 }

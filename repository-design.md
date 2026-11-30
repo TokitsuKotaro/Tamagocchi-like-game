@@ -42,9 +42,11 @@ frontend/
 │   │   ├── EncyclopediaModal.tsx # ずかん一覧
 │   │   └── AdminModal.tsx     # おとなよう（デバッグ・進化テスト・リセット）
 │   ├── constants/
-│   │   └── species.ts         # 全14キャラの名前・系統・説明文マスター
+│   │   ├── species.ts         # 全14キャラの名前・系統・説明文マスター
+│   │   └── speciesBehavior.ts # 生き物ごとのしぐさ・あそび道具・エフェクト
 │   ├── hooks/
-│   │   └── usePetGame.ts      # ゲーム状態管理・アクション実行フック
+│   │   ├── usePetGame.ts      # ゲーム状態管理・アクション実行フック
+│   │   └── usePetBehavior.ts  # 待機・歩く・ねる・あそぶの行動切り替え
 │   ├── services/
 │   │   ├── evolution.ts       # 時間経過・進化判定（Phase 1用・バックエンドと同一仕様）
 │   │   └── petRepository.ts   # localStorage / AWS API 切り替え層

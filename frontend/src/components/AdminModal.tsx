@@ -10,6 +10,7 @@ interface AdminModalProps {
   onChangeUserId: (userId: string) => void
   onReset: () => void
   onReload: () => void
+  onMedicine: () => void
 }
 
 export function AdminModal({
@@ -20,6 +21,7 @@ export function AdminModal({
   onChangeUserId,
   onReset,
   onReload,
+  onMedicine,
 }: AdminModalProps) {
   const [draftUserId, setDraftUserId] = useState(userId)
   const [confirmReset, setConfirmReset] = useState(false)
@@ -86,6 +88,12 @@ export function AdminModal({
             <dd>{pet.happiness} / 5</dd>
             <dt className="text-gray-400">poopCount</dt>
             <dd>{pet.poopCount} / 3</dd>
+            <dt className="text-gray-400">weight</dt>
+            <dd>{pet.weight}</dd>
+            <dt className="text-gray-400">sick</dt>
+            <dd>{pet.sick ? `はい（since ${pet.sickSince ? new Date(pet.sickSince * 1000).toLocaleString('ja-JP') : '不明'}）` : 'いいえ'}</dd>
+            <dt className="text-gray-400">dead</dt>
+            <dd>{pet.dead ? 'はい' : 'いいえ'}</dd>
             <dt className="text-gray-400">bornAt</dt>
             <dd>{bornAt}</dd>
             <dt className="text-gray-400">lastUpdatedAt</dt>
@@ -113,6 +121,15 @@ export function AdminModal({
         </section>
 
         <section className="space-y-2">
+          <button
+            type="button"
+            onClick={onMedicine}
+            disabled={!pet.sick}
+            className="w-full rounded-lg bg-green-800/60 px-3 py-2 text-xs font-bold text-green-100 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            くすりを飲ませる（病気を治す）
+          </button>
+
           <button
             type="button"
             onClick={onReload}
