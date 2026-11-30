@@ -6,12 +6,20 @@ from evolution import (
     BABY_TO_CHILD_SECONDS,
     CHILD_TO_ADULT_SECONDS,
     EGG_HATCH_SECONDS,
+    MAX_EVENTS,
+    OVERWEIGHT,
+    SICK_DEATH_SECONDS,
     apply_action,
     apply_time_elapsed,
     create_new_pet_data,
     evolve_if_needed,
+    growth_info,
+    mark_seen,
+    normalize_data,
     pick_adult_species,
     pick_child_species,
+    unseen_events,
+    weight_label,
 )
 
 NOW = 1_800_000_000
@@ -31,6 +39,10 @@ def pet(**overrides):
         "hunger": 5,
         "happiness": 5,
         "poopCount": 0,
+        "weight": 5,
+        "sick": False,
+        "sickSince": None,
+        "dead": False,
         "points": points(),
         "bornAt": NOW,
         "lastUpdatedAt": NOW,
@@ -44,6 +56,8 @@ def data(pet_overrides=None, encyclopedia=None):
         "userId": "daughter-01",
         "currentPet": pet(**(pet_overrides or {})),
         "encyclopedia": list(encyclopedia) if encyclopedia is not None else ["egg_01"],
+        "events": [],
+        "lastSeenAt": NOW,
     }
 
 
@@ -230,3 +244,201 @@ class TestCreateNewPetData:
         assert created["currentPet"]["speciesId"] == "egg_01"
         assert created["currentPet"]["stage"] == "egg"
         assert created["encyclopedia"] == ["egg_01"]
+
+    def test_initial_weight_and_sick_state(self):
+        created = create_new_pet_data("daughter-01", NOW)
+        assert created["currentPet"]["weight"] == 5
+        assert created["currentPet"]["sick"] is False
+        assert created["currentPet"]["sickSince"] is None
+        assert created["currentPet"]["dead"] is False
+
+
+class TestWeight:
+    def test_feed_increases_weight(self):
+        result = apply_action(data({"weight": 5}), "feed_sea", NOW)
+        assert result["data"]["currentPet"]["weight"] == 6
+
+    def test_play_decreases_weight(self):
+        result = apply_action(data({"weight": 5}), "play", NOW)
+        assert result["data"]["currentPet"]["weight"] == 4
+
+    def test_weight_never_below_one(self):
+        result = apply_action(data({"weight": 1}), "play", NOW)
+        assert result["data"]["currentPet"]["weight"] == 1
+
+    def test_weight_decays_every_12_hours(self):
+        result = apply_time_elapsed(data({"weight": 8}), NOW + 24 * 3600)
+        assert result["currentPet"]["weight"] == 6
+
+    def test_weight_label_boundaries(self):
+        assert weight_label(4) == "やせぎみ"
+        assert weight_label(5) == "ふつう"
+        assert weight_label(8) == "ふつう"
+        assert weight_label(9) == "ふとりぎみ"
+        assert weight_label(OVERWEIGHT - 1) == "ふとりぎみ"
+        assert weight_label(OVERWEIGHT) == "ふとりすぎ"
+
+
+class TestSickness:
+    def test_hunger_zero_causes_sickness(self):
+        result = apply_time_elapsed(data({"hunger": 1}), NOW + 2 * 3600)
+        assert result["currentPet"]["sick"] is True
+        assert result["currentPet"]["sickSince"] == NOW + 2 * 3600
+
+    def test_poop_full_causes_sickness(self):
+        result = apply_time_elapsed(data({"poopCount": 2}), NOW + 4 * 3600)
+        assert result["currentPet"]["sick"] is True
+
+    def test_overweight_causes_sickness(self):
+        result = apply_action(data({"weight": OVERWEIGHT - 1}), "feed_land", NOW)
+        assert result["data"]["currentPet"]["weight"] == OVERWEIGHT
+        assert result["data"]["currentPet"]["sick"] is True
+
+    def test_sick_pet_does_not_evolve(self):
+        result = evolve_if_needed(
+            pet(stage="baby", speciesId="baby_01", sick=True, sickSince=NOW),
+            NOW + BABY_TO_CHILD_SECONDS,
+        )
+        assert result["stage"] == "baby"
+
+    def test_medicine_cures_sickness(self):
+        result = apply_action(data({"sick": True, "sickSince": NOW - 100}), "medicine", NOW)
+        assert result["data"]["currentPet"]["sick"] is False
+        assert result["data"]["currentPet"]["sickSince"] is None
+
+    def test_sick_for_24_hours_dies(self):
+        result = apply_time_elapsed(
+            data({"sick": True, "sickSince": NOW, "hunger": 3}),
+            NOW + SICK_DEATH_SECONDS,
+        )
+        assert result["currentPet"]["dead"] is True
+
+    def test_dead_pet_does_not_change_over_time(self):
+        before = data({"dead": True, "hunger": 3, "happiness": 3})
+        result = apply_time_elapsed(before, NOW + 100 * 3600)
+        assert result["currentPet"]["hunger"] == 3
+        assert result["currentPet"]["happiness"] == 3
+
+    def test_dead_pet_ignores_actions(self):
+        result = apply_action(data({"dead": True, "hunger": 3}), "feed_sea", NOW)
+        assert result["data"]["currentPet"]["hunger"] == 3
+        assert result["died"] is False
+
+    def test_cured_pet_can_evolve(self):
+        sick_pet = pet(
+            stage="baby",
+            speciesId="baby_01",
+            sick=True,
+            sickSince=NOW,
+            points=points(sea=3),
+        )
+        cured = apply_action({**data(), "currentPet": sick_pet}, "medicine", NOW)["data"]
+        evolved = evolve_if_needed(cured["currentPet"], NOW + BABY_TO_CHILD_SECONDS)
+        assert evolved["stage"] == "child"
+
+
+class TestGrowthInfo:
+    def test_egg_reports_remaining_time(self):
+        info = growth_info(pet(stage="egg", bornAt=NOW), NOW + 60)
+        assert info["remainingSeconds"] == EGG_HATCH_SECONDS - 60
+        assert info["isAdult"] is False
+        assert info["progress"] > 0
+
+    def test_adult_is_complete(self):
+        info = growth_info(pet(stage="adult", speciesId="adult_sea_fish"), NOW)
+        assert info["isAdult"] is True
+        assert info["remainingSeconds"] == 0
+        assert info["progress"] == 1
+
+    def test_child_reports_remaining_time(self):
+        info = growth_info(
+            pet(stage="child", speciesId="child_sea", bornAt=NOW),
+            NOW + 3600,
+        )
+        assert info["remainingSeconds"] == CHILD_TO_ADULT_SECONDS - 3600
+
+
+class TestEventLog:
+    def test_hungry_event_recorded_at_crossing_time(self):
+        result = apply_time_elapsed(data({"hunger": 1}), NOW + 2 * 3600)
+        hungry = next((e for e in result["events"] if e["type"] == "hungry"), None)
+        assert hungry is not None
+        assert hungry["at"] == NOW + 2 * 3600
+
+    def test_poop_full_event_recorded_at_crossing_time(self):
+        result = apply_time_elapsed(data({"poopCount": 2}), NOW + 4 * 3600)
+        full = next((e for e in result["events"] if e["type"] == "poop_full"), None)
+        assert full is not None
+        assert full["at"] == NOW + 4 * 3600
+
+    def test_sick_onset_uses_actual_crossing_time(self):
+        result = apply_time_elapsed(data({"hunger": 1}), NOW + 10 * 3600)
+        assert result["currentPet"]["sick"] is True
+        assert result["currentPet"]["sickSince"] == NOW + 2 * 3600
+        sick = next((e for e in result["events"] if e["type"] == "sick"), None)
+        assert sick is not None
+        assert sick["at"] == NOW + 2 * 3600
+
+    def test_died_event_recorded_after_24h_sick(self):
+        result = apply_time_elapsed(
+            data({"sick": True, "sickSince": NOW, "hunger": 3}),
+            NOW + SICK_DEATH_SECONDS,
+        )
+        assert result["currentPet"]["dead"] is True
+        died = next((e for e in result["events"] if e["type"] == "died"), None)
+        assert died is not None
+        assert died["at"] == NOW + SICK_DEATH_SECONDS
+
+    def test_evolved_event_recorded(self):
+        result = apply_time_elapsed(
+            data({"stage": "egg", "speciesId": "egg_01", "bornAt": NOW}),
+            NOW + EGG_HATCH_SECONDS,
+        )
+        evolved = next((e for e in result["events"] if e["type"] == "evolved"), None)
+        assert evolved is not None
+        assert evolved["speciesId"] == "baby_01"
+
+    def test_events_capped_at_max(self):
+        many = [
+            {"id": f"old-{i}", "at": NOW - 1000 + i, "type": "hungry"}
+            for i in range(MAX_EVENTS)
+        ]
+        base = {**data({"hunger": 1}), "events": many}
+        result = apply_time_elapsed(base, NOW + 10 * 3600)
+        assert len(result["events"]) <= MAX_EVENTS
+
+    def test_unseen_events_filters_by_last_seen(self):
+        base = {
+            **data(),
+            "lastSeenAt": NOW,
+            "events": [
+                {"id": "a", "at": NOW - 10, "type": "hungry"},
+                {"id": "b", "at": NOW + 10, "type": "sick"},
+            ],
+        }
+        assert [e["id"] for e in unseen_events(base)] == ["b"]
+
+    def test_mark_seen_clears_unseen(self):
+        base = {
+            **data(),
+            "lastSeenAt": NOW,
+            "events": [{"id": "b", "at": NOW + 10, "type": "sick"}],
+        }
+        seen = mark_seen(base, NOW + 100)
+        assert seen["lastSeenAt"] == NOW + 100
+        assert unseen_events(seen) == []
+
+    def test_normalize_data_backfills_legacy_save(self):
+        legacy = {
+            "userId": "daughter-01",
+            "currentPet": pet(),
+            "encyclopedia": ["egg_01"],
+        }
+        normalized = normalize_data(legacy, NOW)
+        assert normalized["events"] == []
+        assert normalized["lastSeenAt"] == NOW
+
+    def test_create_new_pet_data_initializes_events(self):
+        created = create_new_pet_data("daughter-01", NOW)
+        assert created["events"] == []
+        assert created["lastSeenAt"] == NOW

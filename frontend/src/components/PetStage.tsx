@@ -12,6 +12,7 @@ interface PetStageProps {
   jumpKey: number
   playSignal: number
   onPet: () => void
+  onMedicine: () => void
 }
 
 function backgroundFor(speciesId: SpeciesId, stage: PetState['stage']): string {
@@ -37,11 +38,13 @@ interface PoopSpot {
   y: number
 }
 
-export function PetStage({ pet, effects, jumpKey, playSignal, onPet }: PetStageProps) {
+export function PetStage({ pet, effects, jumpKey, playSignal, onPet, onMedicine }: PetStageProps) {
   const [failedBg, setFailedBg] = useState<string | null>(null)
   const info = SPECIES[pet.speciesId]
   const speciesBehavior = SPECIES_BEHAVIOR[pet.speciesId]
   const hungry = pet.hunger === 0
+  const sick = pet.sick
+  const dead = pet.dead
   const background = backgroundFor(pet.speciesId, pet.stage)
   const bgFailed = failedBg === background
 
@@ -72,13 +75,15 @@ export function PetStage({ pet, effects, jumpKey, playSignal, onPet }: PetStageP
     setPoopSpots(next)
   }, [pet.poopCount])
 
-  const innerAnimation = sleeping
-    ? 'animate-sleep-breathe'
-    : playing
-      ? speciesBehavior.playAnimation
-      : walking
-        ? speciesBehavior.walkAnimation
-        : speciesBehavior.idleAnimation
+  const innerAnimation = dead
+    ? ''
+    : sleeping
+      ? 'animate-sleep-breathe'
+      : playing
+        ? speciesBehavior.playAnimation
+        : walking
+          ? speciesBehavior.walkAnimation
+          : speciesBehavior.idleAnimation
 
   return (
     <main className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden">
@@ -99,20 +104,35 @@ export function PetStage({ pet, effects, jumpKey, playSignal, onPet }: PetStageP
         />
       )}
 
-      {hungry && (
+      {hungry && !sick && !dead && (
         <div className="absolute left-1/2 top-4 z-10 -translate-x-1/2 animate-wiggle rounded-2xl border-2 border-[#e8d3b5] bg-white/95 px-4 py-2 text-center shadow-md">
           <p className="text-base font-bold text-[#6b4f3a]">おなか ぺこぺこ…</p>
           <p className="text-xs text-[#8a6a52]">ごはんを たべたいよ</p>
         </div>
       )}
 
-      {sleeping && (
+      {sick && !dead && (
+        <div className="absolute left-1/2 top-4 z-10 flex -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border-2 border-[#e88f8f] bg-white/95 px-4 py-2 text-center shadow-md">
+          <p className="text-base font-bold text-[#c25b5b]">ぐあいが わるいよ…</p>
+          <p className="text-xs text-[#8a6a52]">おくすりを のませてね</p>
+          <button
+            type="button"
+            onClick={onMedicine}
+            className="mt-1 flex h-14 items-center gap-2 rounded-2xl bg-[#a8d5a2] px-5 text-base font-bold text-[#2f5d2a] shadow active:scale-95"
+          >
+            <span aria-hidden="true" className="text-2xl">💊</span>
+            おくすり
+          </button>
+        </div>
+      )}
+
+      {sleeping && !sick && !dead && (
         <div className="absolute left-1/2 top-4 z-10 -translate-x-1/2 rounded-2xl border-2 border-[#e8d3b5] bg-white/95 px-4 py-2 text-center shadow-md">
           <p className="text-base font-bold text-[#6b4f3a]">すやすや…</p>
         </div>
       )}
 
-      {playing && (
+      {playing && !sick && !dead && (
         <div className="absolute left-1/2 top-4 z-10 -translate-x-1/2 rounded-2xl border-2 border-[#e8d3b5] bg-white/95 px-4 py-2 text-center shadow-md">
           <p className="text-base font-bold text-[#6b4f3a]">
             {speciesBehavior.playLabel}
@@ -138,7 +158,7 @@ export function PetStage({ pet, effects, jumpKey, playSignal, onPet }: PetStageP
       )}
 
       {/* 進化先ごとのあそび道具 */}
-      {playing && (
+      {playing && !sick && !dead && (
         <span
           aria-hidden="true"
           className="absolute bottom-16 z-10 animate-ball-bounce text-4xl"
@@ -176,7 +196,7 @@ export function PetStage({ pet, effects, jumpKey, playSignal, onPet }: PetStageP
           className="relative flex h-56 w-56 items-center justify-center rounded-full outline-none transition-transform active:scale-95"
         >
           {/* ねているときの 💤 */}
-          {sleeping && (
+          {sleeping && !sick && !dead && (
             <span aria-hidden="true" className="pointer-events-none absolute right-6 top-2 z-10">
               <span className="absolute animate-zzz text-2xl" style={{ animationDelay: '0s' }}>💤</span>
               <span className="absolute animate-zzz text-xl" style={{ animationDelay: '0.7s' }}>💤</span>
@@ -184,7 +204,7 @@ export function PetStage({ pet, effects, jumpKey, playSignal, onPet }: PetStageP
             </span>
           )}
 
-          {!sleeping && !playing && (
+          {!sleeping && !playing && !sick && !dead && (
             <span
               aria-hidden="true"
               className="pointer-events-none absolute right-8 top-5 z-10 animate-sparkle text-2xl"
@@ -193,10 +213,16 @@ export function PetStage({ pet, effects, jumpKey, playSignal, onPet }: PetStageP
             </span>
           )}
 
-          <div key={jumpKey} className={jumpKey > 0 ? 'animate-jump' : ''}>
+          <div key={jumpKey} className={jumpKey > 0 && !dead ? 'animate-jump' : ''}>
             <div
-              className={sleeping ? '' : 'animate-float'}
-              style={sleeping ? { transform: 'rotate(-14deg)' } : undefined}
+              className={sleeping || dead ? '' : 'animate-float'}
+              style={
+                dead
+                  ? { opacity: 0.55, filter: 'grayscale(1)' }
+                  : sleeping
+                    ? { transform: 'rotate(-14deg)' }
+                    : undefined
+              }
             >
               <div className={innerAnimation}>
                 <div

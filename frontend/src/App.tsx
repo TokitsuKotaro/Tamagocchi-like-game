@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { ActionBar } from './components/ActionBar'
 import { AdminModal } from './components/AdminModal'
+import { DeathNotice } from './components/DeathNotice'
 import { EncyclopediaModal } from './components/EncyclopediaModal'
 import { EvolutionNotice } from './components/EvolutionNotice'
 import { FoodModal } from './components/FoodModal'
+import { GrowthGauge } from './components/GrowthGauge'
+import { IdleReportModal } from './components/IdleReportModal'
 import { PetStage } from './components/PetStage'
 import { StatusBar } from './components/StatusBar'
 import { SPECIES_BEHAVIOR } from './constants/speciesBehavior'
@@ -19,11 +22,14 @@ export default function App() {
     jumpKey,
     playSignal,
     evolutionNotice,
+    deathNotice,
+    idleReport,
     performAction,
     reset,
     reload,
     changeUserId,
     dismissEvolutionNotice,
+    dismissIdleReport,
   } = usePetGame()
 
   const [foodOpen, setFoodOpen] = useState(false)
@@ -57,8 +63,11 @@ export default function App() {
             <StatusBar
               hunger={data.currentPet.hunger}
               happiness={data.currentPet.happiness}
+              weight={data.currentPet.weight}
               onOpenAdmin={() => setAdminOpen(true)}
             />
+
+            <GrowthGauge pet={data.currentPet} />
 
             <PetStage
               pet={data.currentPet}
@@ -66,6 +75,7 @@ export default function App() {
               jumpKey={jumpKey}
               playSignal={playSignal}
               onPet={() => void performAction('pet')}
+              onMedicine={() => void performAction('medicine')}
             />
 
             <ActionBar
@@ -97,11 +107,25 @@ export default function App() {
               onChangeUserId={changeUserId}
               onReset={() => void reset()}
               onReload={() => void reload(userId)}
+              onMedicine={() => void performAction('medicine')}
             />
 
             <EvolutionNotice
               speciesId={evolutionNotice}
               onDismiss={dismissEvolutionNotice}
+            />
+
+            <DeathNotice
+              open={(deathNotice || data.currentPet.dead) && idleReport === null}
+              petName={data.currentPet.name}
+              onRestart={() => void reset()}
+            />
+
+            <IdleReportModal
+              open={idleReport !== null}
+              events={idleReport?.events ?? []}
+              now={idleReport?.now ?? 0}
+              onDismiss={() => void dismissIdleReport()}
             />
           </>
         )}

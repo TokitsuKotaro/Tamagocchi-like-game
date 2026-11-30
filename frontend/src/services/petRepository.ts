@@ -2,6 +2,7 @@ import {
   applyAction,
   applyTimeElapsed,
   createNewPetData,
+  markSeen,
   resetPet,
 } from './evolution'
 import type { ActionResult, ActionType, PetData } from '../types/pet'
@@ -10,6 +11,7 @@ export interface PetRepository {
   load(userId: string): Promise<PetData>
   performAction(userId: string, action: ActionType): Promise<ActionResult>
   reset(userId: string): Promise<PetData>
+  markSeen(userId: string): Promise<PetData>
 }
 
 const STORAGE_KEY_PREFIX = 'henshin-tamago:pet:'
@@ -56,6 +58,13 @@ const localStorageRepository: PetRepository = {
     writeLocal(next)
     return next
   },
+
+  async markSeen(userId) {
+    const existing = readLocal(userId) ?? createNewPetData(userId, nowSeconds())
+    const next = markSeen(existing, nowSeconds())
+    writeLocal(next)
+    return next
+  },
 }
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string | undefined
@@ -84,6 +93,13 @@ const apiRepository: PetRepository = {
 
   async reset(userId) {
     return apiFetch<PetData>('/pet/reset', {
+      method: 'POST',
+      body: JSON.stringify({ userId }),
+    })
+  },
+
+  async markSeen(userId) {
+    return apiFetch<PetData>('/pet/seen', {
       method: 'POST',
       body: JSON.stringify({ userId }),
     })
