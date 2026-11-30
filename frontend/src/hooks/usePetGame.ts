@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { SPECIES_BEHAVIOR } from '../constants/speciesBehavior'
 import { petRepository } from '../services/petRepository'
 import type { ActionType, PetData, SpeciesId } from '../types/pet'
 
@@ -29,6 +30,7 @@ export function usePetGame() {
   const [error, setError] = useState<string | null>(null)
   const [effects, setEffects] = useState<FloatingEffect[]>([])
   const [jumpKey, setJumpKey] = useState(0)
+  const [playSignal, setPlaySignal] = useState(0)
   const [evolutionNotice, setEvolutionNotice] = useState<SpeciesId | null>(null)
   const effectId = useRef(0)
 
@@ -88,8 +90,10 @@ export function usePetGame() {
         const result = await petRepository.performAction(userId, action)
         setData(result.data)
         setJumpKey((key) => key + 1)
+        if (action === 'play') setPlaySignal((value) => value + 1)
         if (action === 'pet') spawnEffect('💖')
-        else if (action === 'play') spawnEffect('🎵')
+        else if (action === 'play')
+          spawnEffect(SPECIES_BEHAVIOR[result.data.currentPet.speciesId].playEffect)
         else if (action.startsWith('feed_')) spawnEffect('✨')
         else if (action === 'clean') spawnEffect('🫧')
         const evolved =
@@ -128,6 +132,7 @@ export function usePetGame() {
     error,
     effects,
     jumpKey,
+    playSignal,
     evolutionNotice,
     performAction,
     reset,

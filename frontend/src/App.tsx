@@ -6,6 +6,7 @@ import { EvolutionNotice } from './components/EvolutionNotice'
 import { FoodModal } from './components/FoodModal'
 import { PetStage } from './components/PetStage'
 import { StatusBar } from './components/StatusBar'
+import { SPECIES_BEHAVIOR } from './constants/speciesBehavior'
 import { usePetGame } from './hooks/usePetGame'
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
     error,
     effects,
     jumpKey,
+    playSignal,
     evolutionNotice,
     performAction,
     reset,
@@ -62,12 +64,14 @@ export default function App() {
               pet={data.currentPet}
               effects={effects}
               jumpKey={jumpKey}
+              playSignal={playSignal}
               onPet={() => void performAction('pet')}
             />
 
             <ActionBar
               onFeed={() => setFoodOpen(true)}
               onPlay={() => void performAction('play')}
+              playEmoji={SPECIES_BEHAVIOR[data.currentPet.speciesId].playItem}
               onClean={() => void performAction('clean')}
               onOpenEncyclopedia={() => setEncyclopediaOpen(true)}
               poopCount={data.currentPet.poopCount}

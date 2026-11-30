@@ -17,6 +17,34 @@
   --animate-bubble-pop: bubble-pop 1.4s ease-out forwards;
   --animate-wiggle: wiggle 0.5s ease-in-out;
   --animate-sparkle: sparkle 1.6s ease-in-out infinite;
+  --animate-walk-bob: walk-bob 0.42s ease-in-out infinite;
+  --animate-sleep-breathe: sleep-breathe 2.6s ease-in-out infinite;
+  --animate-play-bounce: play-bounce 0.55s ease-in-out infinite;
+  --animate-ball-bounce: ball-bounce 0.55s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  --animate-zzz: zzz 2.2s ease-out infinite;
+  --animate-poop-drop: poop-drop 0.5s ease-out;
+  --animate-pet-egg-rock: pet-egg-rock 2.2s ease-in-out infinite;
+  --animate-pet-baby-wobble: pet-baby-wobble 1.8s ease-in-out infinite;
+  --animate-pet-swim: pet-swim 2.5s ease-in-out infinite;
+  --animate-pet-swim-fast: pet-swim 0.7s ease-in-out infinite;
+  --animate-pet-hop: pet-hop 1.4s ease-in-out infinite;
+  --animate-pet-star-float: pet-star-float 2.8s ease-in-out infinite;
+  --animate-pet-rainbow-swim: pet-rainbow-swim 2s ease-in-out infinite;
+  --animate-pet-shark-cruise: pet-shark-cruise 1.5s ease-in-out infinite;
+  --animate-pet-seal-wiggle: pet-seal-wiggle 2.1s ease-in-out infinite;
+  --animate-pet-tail-wag: pet-tail-wag 1s ease-in-out infinite;
+  --animate-pet-trex-stomp: pet-trex-stomp 1.3s ease-in-out infinite;
+  --animate-pet-horn-sway: pet-horn-sway 2s ease-in-out infinite;
+  --animate-pet-fairy-flutter: pet-fairy-flutter 1s ease-in-out infinite;
+  --animate-pet-dragon-soar: pet-dragon-soar 1.7s ease-in-out infinite;
+  --animate-pet-ghost-drift: pet-ghost-drift 3s ease-in-out infinite;
+  --animate-pet-roll: pet-roll 0.9s ease-in-out infinite;
+  --animate-pet-dash: pet-dash 0.8s ease-in-out infinite;
+  --animate-pet-clap: pet-clap 0.5s ease-in-out infinite;
+  --animate-pet-roar: pet-roar 0.6s ease-in-out infinite;
+  --animate-pet-stomp: pet-stomp 0.7s ease-in-out infinite;
+  --animate-pet-twirl: pet-twirl 1.2s ease-in-out infinite;
+  --animate-pet-ghost-spin: pet-ghost-spin 1.6s ease-in-out infinite;
 }
 
 @keyframes float {
@@ -99,6 +127,187 @@
   75% {
     transform: rotate(6deg);
   }
+}
+
+@keyframes walk-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes sleep-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.06, 0.94);
+  }
+}
+
+@keyframes play-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  40% {
+    transform: translateY(-34px) scale(0.94, 1.08);
+  }
+  70% {
+    transform: translateY(0) scale(1.12, 0.88);
+  }
+}
+
+@keyframes ball-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.15, 0.85);
+  }
+  45% {
+    transform: translateY(-64px) scale(0.9, 1.1);
+  }
+}
+
+@keyframes zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -46px) scale(1.3);
+  }
+}
+
+@keyframes poop-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pet-egg-rock {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-4px); }
+}
+
+@keyframes pet-baby-wobble {
+  0%, 100% { transform: rotate(-4deg) scale(1, 1); }
+  50% { transform: rotate(4deg) scale(1.05, 0.96); }
+}
+
+@keyframes pet-swim {
+  0%, 100% { transform: translateX(-8px) rotate(-5deg); }
+  50% { transform: translateX(8px) rotate(5deg); }
+}
+
+@keyframes pet-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  45% { transform: translateY(-17px) scale(0.94, 1.08); }
+  70% { transform: translateY(0) scale(1.08, 0.92); }
+}
+
+@keyframes pet-star-float {
+  0%, 100% { transform: translateY(3px) rotate(-4deg); }
+  50% { transform: translateY(-13px) rotate(4deg); }
+}
+
+@keyframes pet-rainbow-swim {
+  0%, 100% { transform: translate(-5px, 2px) rotate(-7deg); }
+  50% { transform: translate(7px, -7px) rotate(7deg); }
+}
+
+@keyframes pet-shark-cruise {
+  0%, 100% { transform: translateX(-7px) rotate(-2deg); }
+  50% { transform: translateX(7px) rotate(2deg); }
+}
+
+@keyframes pet-seal-wiggle {
+  0%, 100% { transform: rotate(-5deg) scale(1, 1); }
+  50% { transform: rotate(5deg) scale(1.04, 0.96); }
+}
+
+@keyframes pet-tail-wag {
+  0%, 100% { transform: rotate(-3deg) scale(1, 1); }
+  25% { transform: rotate(4deg) scale(1.02, 0.98); }
+  75% { transform: rotate(-4deg) scale(0.98, 1.02); }
+}
+
+@keyframes pet-trex-stomp {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  45% { transform: translateY(-5px) scale(1.04, 0.94); }
+  65% { transform: translateY(2px) scale(0.96, 1.06); }
+}
+
+@keyframes pet-horn-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes pet-fairy-flutter {
+  0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); }
+  50% { transform: translateY(-10px) rotate(5deg) scale(1.04); }
+}
+
+@keyframes pet-dragon-soar {
+  0%, 100% { transform: translate(-4px, 4px) rotate(-4deg); }
+  50% { transform: translate(6px, -12px) rotate(4deg); }
+}
+
+@keyframes pet-ghost-drift {
+  0%, 100% { transform: translate(0, 5px) rotate(-3deg); }
+  50% { transform: translate(5px, -12px) rotate(3deg); }
+}
+
+@keyframes pet-roll {
+  0%, 100% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(12deg) translateY(-10px); }
+}
+
+@keyframes pet-dash {
+  0%, 100% { transform: translateX(-12px) scaleX(0.96); }
+  50% { transform: translateX(12px) scaleX(1.04); }
+}
+
+@keyframes pet-clap {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.08, 0.92); }
+}
+
+@keyframes pet-roar {
+  0%, 100% { transform: scale(1, 1) rotate(0); }
+  50% { transform: scale(1.1, 0.92) rotate(-3deg); }
+}
+
+@keyframes pet-stomp {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  40% { transform: translateY(-9px) scale(0.96, 1.06); }
+  70% { transform: translateY(2px) scale(1.08, 0.9); }
+}
+
+@keyframes pet-twirl {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-13px); }
+}
+
+@keyframes pet-ghost-spin {
+  0%, 100% { transform: rotate(-10deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-8px); }
 }
 
 @keyframes sparkle {
